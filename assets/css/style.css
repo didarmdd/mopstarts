@@ -325,3 +325,20 @@ details p { margin-top: 10px; color: var(--muted); line-height: 1.6; }
 .biz-list { flex: 2 1 360px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px 24px; }
 .biz-list dt { font-size: 13px; color: var(--muted); }
 .biz-list dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+/* Pricing and FAQ pages */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #FFF; }
+.price-table { width: 100%; border-collapse: collapse; font-size: 16px; min-width: 560px; }
+.price-table th, .price-table td { padding: 16px 18px; text-align: left; border-bottom: 1px solid #EDF2F6; vertical-align: top; }
+.price-table thead th { background: var(--bg); font-size: 14px; font-weight: 600; color: var(--muted); }
+.price-table tbody th { font-weight: 600; }
+.price-table tbody th a { color: var(--ink); text-decoration: none; }
+.price-table tbody th a:hover { color: var(--primary); text-decoration: underline; }
+.price-table tbody tr:last-child th, .price-table tbody tr:last-child td { border-bottom: 0; }
+.price-table td:nth-child(2) { font-family: var(--display); font-weight: 600; font-size: 18px; white-space: nowrap; }
+.table-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.save-list { list-style: none; padding: 0; margin: 20px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.save-list li { background: #FFF; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.save-list strong { display: block; font-size: 16px; }
+.save-list span { color: var(--green); font-weight: 600; font-size: 15px; }
+.faq-group { font-size: 26px; margin: 40px 0 6px; }
+.faq-group:first-child { margin-top: 0; }
