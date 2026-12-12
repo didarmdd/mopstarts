@@ -296,3 +296,32 @@ details p { margin-top: 10px; color: var(--muted); line-height: 1.6; }
 .touch .extra .tip { display: none; }
 .touch .extra[aria-pressed="true"] .d { display: block; }
 .touch .touch-hint { display: block; }
+/* About page */
+.facts { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 760px; }
+.facts li { background: #FFF; border: 1px solid var(--line-2); border-radius: 14px; padding: 14px 16px; }
+.facts strong { display: block; font-family: var(--display); font-size: 26px; color: var(--ink); }
+.facts span { font-size: 14px; color: var(--muted); }
+.about-split { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.about-story { flex: 999 1 420px; min-width: 0; }
+.about-story h2 { font-size: clamp(28px, 3.4vw, 36px); margin-bottom: 16px; }
+.about-story p { font-size: 17px; line-height: 1.7; color: var(--ink-2); margin-bottom: 14px; }
+.promise { flex: 1 1 340px; min-width: 0; background: var(--ink); color: #FFF; border-radius: 22px; padding: 28px; }
+.promise-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.promise-head svg { stroke: #7CC4EC; flex-shrink: 0; }
+.promise-head h2 { font-size: 24px; }
+.promise-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.promise-list li { display: flex; gap: 12px; align-items: flex-start; }
+.promise-list svg { stroke: #6FD3A0; flex-shrink: 0; margin-top: 3px; }
+.promise-list strong { display: block; font-size: 16px; }
+.promise-list span { font-size: 15px; color: #C7D6E4; line-height: 1.5; }
+.values { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.value { background: #FFF; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.value h3 { font-size: 20px; font-weight: 600; margin: 14px 0 6px; }
+.value p { font-size: 15px; color: var(--muted); line-height: 1.55; }
+.biz { display: flex; flex-wrap: wrap; gap: 24px 48px; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: var(--bg); }
+.biz > div { flex: 1 1 240px; }
+.biz h2 { font-size: 24px; }
+.biz p { margin-top: 8px; color: var(--muted); }
+.biz-list { flex: 2 1 360px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px 24px; }
+.biz-list dt { font-size: 13px; color: var(--muted); }
+.biz-list dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
