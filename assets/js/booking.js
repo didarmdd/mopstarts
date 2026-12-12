@@ -216,7 +216,7 @@
     fetch(M.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (res) { if (!res.ok) throw new Error(String(res.status)); return res.json().catch(function () { return {}; }); })
       .then(function (out) { if (out && (out.success === false || out.success === "false")) throw new Error("rejected"); S.sending = false; S.done = true; render();
-        if (typeof window.gtag === "function") window.gtag("event", "booking_request", { value: calc().total, currency: "NZD" }); })
+        if (typeof window.gtag === "function") { window.gtag("event", "booking_request", { value: calc().total, currency: "NZD" }); window.gtag("event", "conversion", { send_to: "AW-17803229889/93ESCPyw7ModEMH1nqlC", value: calc().total || 0, currency: "NZD", transaction_id: S.ref }); } })
       .catch(function () { S.sending = false; S.error = 'Sorry, that didn\'t send. Please try again, or call <a href="tel:+64225038526">022 503 8526</a>.'; render(); });
   }
 

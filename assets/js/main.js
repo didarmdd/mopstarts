@@ -1,3 +1,8 @@
+// Google Ads: count taps on the phone number
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (a && typeof window.gtag === "function") window.gtag("event", "conversion", { send_to: "AW-17803229889/zLkOCP-w7ModEMH1nqlC", value: 1.0, currency: "NZD" });
+});
 // Mobile menu and homepage price checker
 (function () {
   var btn = document.querySelector(".menu-btn");
