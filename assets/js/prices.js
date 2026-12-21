@@ -10,7 +10,7 @@ window.MOPSTARS = {
   formEndpoint: "https://formspree.io/f/xjknrkzl",
 
   services: [
-    { id: "regular", name: "Regular home clean", desc: "Kitchen, bathrooms, dusting, vacuum and mop", from: 120, perBed: 15, perBath: 20, best: true },
+    { id: "regular", name: "Regular home clean", desc: "Kitchen, bathrooms, dusting, vacuum and mop", from: 99, perBed: 15, perBath: 20, best: true },
     { id: "deep", name: "Deep clean", desc: "Behind furniture, grout, vents and skirting", from: 250, perBed: 30, perBath: 35 },
     { id: "move", name: "Move in / move out", desc: "End of tenancy clean for tenants and landlords", from: 280, perBed: 40, perBath: 40 },
     { id: "spring", name: "Spring clean", desc: "Interior windows, curtains, high dusting", from: 200, perBed: 25, perBath: 25 },
