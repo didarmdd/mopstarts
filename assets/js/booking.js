@@ -17,7 +17,7 @@
       baths: usePreset ? num(params.get("baths"), 2, 1, 4) : 2,
       freq: "oneoff", extras: {}, pets: false,
       size: "100 to 300 m²", comFreq: "Weekly", afterHours: true,
-      dateIdx: null, slot: null,
+      dateIdx: null, slot: null, flex: false,
       name: "", email: "", phone: "", address: "", notes: "", ref: ""
     };
   }
@@ -48,6 +48,15 @@
     return { base: base, disc: disc, extras: ex, total: base - disc + ex };
   }
   function priceText() { return isCom() ? "Custom quote" : "$" + calc().total; }
+  var svcWords = { regular: "a regular clean", deep: "a deep clean", move: "an end of tenancy clean", spring: "a spring clean" };
+  function waLink() {
+    var s = svc(), f = M.frequencies.find(function (x) { return x.id === S.freq; });
+    var what = (svcWords[S.service] || "a clean") + (S.service === "regular" && f && f.id !== "oneoff" ? " (" + f.name.toLowerCase() + ")" : "");
+    var ex = Object.keys(S.extras).filter(function (k) { return S.extras[k]; }).length;
+    var msg = "Hi MopStars, I got an estimate of " + priceText() + " for " + what + ", " + S.beds + " bed " + S.baths + " bath" + (ex ? " with extras" : "") + ". Is there any flexibility on price?";
+    return "https://wa.me/64225038526?text=" + encodeURIComponent(msg);
+  }
+  var waIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg>';
   function rows() {
     var r = [], s = svc();
     if (!s) return r;
@@ -62,12 +71,13 @@
       if (ex.length) r.push(["Extras", ex.join(", ")]);
       if (S.pets) r.push(["Pets", "Yes"]);
     }
-    if (S.dateIdx != null && S.slot) r.push([isCom() ? "Site visit" : "Preferred time", days[S.dateIdx].long + ", " + S.slot]);
+    if (S.flex) r.push([isCom() ? "Site visit" : "Preferred time", "Flexible, contact me to arrange"]);
+    else if (S.dateIdx != null && S.slot) r.push([isCom() ? "Site visit" : "Preferred time", days[S.dateIdx].long + ", " + S.slot]);
     return r;
   }
   function canNext() {
     if (S.step === 1) return !!svc();
-    if (S.step === 3) return S.dateIdx != null && !!S.slot;
+    if (S.step === 3) return S.flex || (S.dateIdx != null && !!S.slot);
     if (S.step === 4) return S.name.trim().length > 1 && /\S+@\S+\.\S+/.test(S.email) && S.phone.replace(/\D/g, "").length >= 8 && S.address.trim().length > 3;
     return true;
   }
@@ -86,7 +96,7 @@
   function stepHtml() {
     var h = "";
     if (S.step === 1) {
-      h += '<h1 class="step-title">What do you need cleaned?</h1><p class="step-sub">Pick a service. You\'ll see your price as you go.</p><div class="opt-list">';
+      h += '<h1 class="step-title">What do you need cleaned?</h1><p class="step-sub">Pick a service. You\'ll see an estimated price as you go.</p><div class="opt-list">';
       M.services.forEach(function (s) {
         h += '<button type="button" class="opt" aria-pressed="' + (S.service === s.id) + '" data-a="service" data-v="' + s.id + '"><span class="dot"></span><span class="txt"><span class="name">' + esc(s.name) + (s.best ? '<span class="tag-best">Best value</span>' : "") + '</span><span class="desc">' + esc(s.desc) + '</span></span><span class="price">' + (s.from ? "from $" + s.from : "Free site visit") + "</span></button>";
       });
@@ -106,13 +116,16 @@
         h += '<button type="button" class="extra" aria-pressed="' + on + '" aria-describedby="tip-' + x.id + '" data-a="extra" data-v="' + x.id + '"><span class="tip" role="tooltip" id="tip-' + x.id + '">' + esc(x.desc) + '</span><span class="box" aria-hidden="true">' + (on ? "✓" : "") + '</span><span><span class="n">' + esc(x.name) + '</span><span class="p">+$' + x.price + '</span><span class="d">' + esc(x.desc) + "</span></span></button>";
       });
       h += '</div><p class="q">Any pets at home?</p><div class="pair">' + chip("No", !S.pets, "pets", "no") + chip("Yes", S.pets, "pets", "yes") + "</div>";
+      h += '<div class="est-box"><p class="est-label">Estimated price</p><p class="est-price">' + priceText() + (S.service === "regular" && S.freq !== "oneoff" ? ' <span>per clean</span>' : "") + '</p><p class="est-note">A guide based on your home. We confirm the final price with you before the clean.</p>' +
+        '<a class="btn btn-wa btn-block" href="' + waLink() + '" target="_blank" rel="noopener">' + waIcon + 'Talk price on WhatsApp</a><p class="est-small">Smaller place, only some rooms, or a budget in mind? Just ask.</p></div>';
     } else if (S.step === 2) {
       h += '<h2 class="step-title">About your workplace</h2><p class="step-sub">We\'ll visit for free and send a tailored proposal.</p>';
       h += '<p class="q" style="margin-top:0">Roughly how big?</p><div class="grid-chips">' + ["Under 100 m²", "100 to 300 m²", "Over 300 m²"].map(function (z) { return chip(z, S.size === z, "size", z); }).join("") + "</div>";
       h += '<p class="q">How often?</p><div class="grid-chips">' + ["One-off", "Weekly", "Fortnightly", "Monthly"].map(function (z) { return chip(z, S.comFreq === z, "comFreq", z); }).join("") + "</div>";
       h += '<p class="q">Cleaning after hours?</p><div class="pair">' + chip("Yes, after hours", S.afterHours, "ah", "yes") + chip("During the day", !S.afterHours, "ah", "no") + "</div>";
     } else if (S.step === 3) {
-      h += '<h2 class="step-title">' + (isCom() ? "Pick a time for your free site visit" : "When should we come?") + '</h2><p class="step-sub">Choose your preferred day and arrival time. We\'ll text to confirm.</p>';
+      h += '<h2 class="step-title">' + (isCom() ? "Pick a time for your free site visit" : "When should we come?") + '</h2><p class="step-sub">Pick a time, or let us know you\'re flexible and we\'ll sort it out with you.</p>';
+      h += '<button type="button" class="flex-opt" aria-pressed="' + S.flex + '" data-a="flex"><span class="box" aria-hidden="true">' + (S.flex ? "✓" : "") + '</span><span><strong>I\'m flexible, just contact me</strong><small>We\'ll text you to agree on a day and time that works.</small></span></button><p class="or-line"><span>or pick a time</span></p>';
       h += '<p class="q" style="margin-top:0">Day</p><div class="days">' + days.map(function (d, i) {
         return '<button type="button" class="day" aria-pressed="' + (S.dateIdx === i) + '" aria-label="' + esc(d.long) + '" data-a="day" data-v="' + i + '"><small>' + d.wd + "</small><b>" + d.day + "</b><small>" + d.mon + "</small></button>";
       }).join("") + "</div>";
@@ -151,8 +164,8 @@
     if (!r.length) h += '<p style="font-size:14px;color:var(--muted)">Pick a service to get started.</p>';
     r.forEach(function (x) { h += '<div class="row"><span>' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></div>"; });
     if (c.disc > 0) h += '<div class="row disc"><span>Repeat clean saving</span><span>−$' + c.disc + "</span></div>";
-    h += '<div class="tot"><span style="font-weight:600">Total</span><strong>' + priceText() + '</strong></div><p style="margin-top:10px;font-size:13px;color:var(--muted)">Nothing to pay today. We invoice after the clean.</p></div>';
-    h += '<div class="help">Rather talk? Call <a href="tel:+64225038526"><strong>022 503 8526</strong></a> or email <a href="mailto:info@mopstars.co.nz">info@mopstars.co.nz</a>.</div>';
+    h += '<div class="tot"><span style="font-weight:600">Estimated total</span><strong>' + priceText() + '</strong></div><p style="margin-top:10px;font-size:13px;color:var(--muted)">Nothing to pay today. We invoice after the clean.</p></div>';
+    h += '<div class="help">Rather talk? Call <a href="tel:+64225038526"><strong>022 503 8526</strong></a>' + (svc() && !isCom() ? ', or <a href="' + waLink() + '" target="_blank" rel="noopener"><strong>talk price on WhatsApp</strong></a>' : "") + '.</div>';
     return h;
   }
   function doneHtml() {
@@ -189,7 +202,8 @@
     else if (a === "size") S.size = v;
     else if (a === "comFreq") S.comFreq = v;
     else if (a === "ah") S.afterHours = v === "yes";
-    else if (a === "day") { S.dateIdx = Number(v); S.slot = null; }
+    else if (a === "day") { S.dateIdx = Number(v); S.slot = null; S.flex = false; }
+    else if (a === "flex") { S.flex = !S.flex; if (S.flex) { S.dateIdx = null; S.slot = null; } }
     else if (a === "slot") S.slot = v;
     else if (a === "back") { S.step = Math.max(1, S.step - 1); S.error = ""; }
     else if (a === "next") { if (!canNext()) return; if (S.step < 5) S.step++; else return submit(); }
@@ -211,7 +225,7 @@
     S.ref = "MS-" + Date.now().toString().slice(-6);
     var data = { _subject: "New booking request " + S.ref + " - " + (svc() ? svc().name : ""), _replyto: S.email, ref: S.ref, estimated_total: priceText() };
     rows().forEach(function (r) { data[r[0]] = r[1]; });
-    data.preferred_date = S.dateIdx != null ? days[S.dateIdx].iso : "";
+    data.preferred_date = S.flex ? "Flexible" : S.dateIdx != null ? days[S.dateIdx].iso : "";
     data.name = S.name; data.email = S.email; data.phone = S.phone; data.address = S.address; data.access_notes = S.notes;
     fetch(M.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
       .then(function (res) { if (!res.ok) throw new Error(String(res.status)); return res.json().catch(function () { return {}; }); })
